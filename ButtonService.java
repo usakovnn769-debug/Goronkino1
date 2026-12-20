@@ -175,7 +175,7 @@ public class ButtonService extends Service {
             @Override
             public void onPause() {
                 handle(KeyEvent.KEYCODE_MEDIA_PAUSE);
-                mms.setPlaybackState(new PlaybackState.Builder()
+                ms.setPlaybackState(new PlaybackState.Builder()
                         .setActions(
                                 PlaybackState.ACTION_PLAY
                                 | PlaybackState.ACTION_PAUSE
@@ -188,7 +188,7 @@ public class ButtonService extends Service {
             @Override
             public void onPlay() {
                 handle(KeyEvent.KEYCODE_MEDIA_PLAY);
-                s.setPlaybackState(new PlaybackState.Builder()
+                ms.setPlaybackState(new PlaybackState.Builder()
                         .setActions(
                                 PlaybackState.ACTION_PLAY
                                 | PlaybackState.ACTION_PAUSE
