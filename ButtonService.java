@@ -166,7 +166,7 @@ public class ButtonService extends Service {
                 | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS
         );
 
-                s.setCallback(new MediaSession.Callback() {
+                ms.setCallback(new MediaSession.Callback() {
             @Override
             public boolean onMediaButtonEvent(Intent i) {
                 return false;
@@ -175,7 +175,7 @@ public class ButtonService extends Service {
             @Override
             public void onPause() {
                 handle(KeyEvent.KEYCODE_MEDIA_PAUSE);
-                s.setPlaybackState(new PlaybackState.Builder()
+                mms.setPlaybackState(new PlaybackState.Builder()
                         .setActions(
                                 PlaybackState.ACTION_PLAY
                                 | PlaybackState.ACTION_PAUSE
