@@ -166,19 +166,36 @@ public class ButtonService extends Service {
                 | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS
         );
 
-        ms.setCallback(new MediaSession.Callback() {
+                s.setCallback(new MediaSession.Callback() {
             @Override
             public boolean onMediaButtonEvent(Intent i) {
-                KeyEvent e = i.getParcelableExtra(
-                        Intent.EXTRA_KEY_EVENT
-                );
+                return false;
+            }
 
-                if (e != null
-                        && e.getAction() == KeyEvent.ACTION_DOWN) {
-                    handle(e.getKeyCode());
-                }
+            @Override
+            public void onPause() {
+                handle(KeyEvent.KEYCODE_MEDIA_PAUSE);
+                s.setPlaybackState(new PlaybackState.Builder()
+                        .setActions(
+                                PlaybackState.ACTION_PLAY
+                                | PlaybackState.ACTION_PAUSE
+                                | PlaybackState.ACTION_PLAY_PAUSE
+                        )
+                        .setState(PlaybackState.STATE_PAUSED, 0, 0f)
+                        .build());
+            }
 
-                return true;
+            @Override
+            public void onPlay() {
+                handle(KeyEvent.KEYCODE_MEDIA_PLAY);
+                s.setPlaybackState(new PlaybackState.Builder()
+                        .setActions(
+                                PlaybackState.ACTION_PLAY
+                                | PlaybackState.ACTION_PAUSE
+                                | PlaybackState.ACTION_PLAY_PAUSE
+                        )
+                        .setState(PlaybackState.STATE_PLAYING, 0, 1f)
+                        .build());
             }
         });
 
