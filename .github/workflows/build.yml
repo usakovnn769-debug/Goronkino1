@@ -16,7 +16,6 @@ jobs:
           mv "AndroidManifest (1).xml" app/src/main/AndroidManifest.xml
           mv "MainActivity (1).java" app/src/main/java/ru/doronkino/helper/MainActivity.java
           mv "ButtonService (2).java" app/src/main/java/ru/doronkino/helper/ButtonService.java
-          .java app/src/main/java/ru/doronkino/helper/
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
